@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Hamna 🦋</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffc1dc, #ffe6f2);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #fff0f6;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 360px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff2f78;
+    }
+
+    p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #ff2f78;
+      color: white;
+    }
+
+    #no {
+      background: #888;
+      color: white;
+      position: absolute;
+    }
+
+    /* Butterflies */
+    .butterfly {
+      position: absolute;
+      font-size: 26px;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Flowers */
+    .flower {
+      position: absolute;
+      top: -30px;
+      font-size: 22px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Butterflies -->
+  <div class="butterfly" style="top:10%; left:15%;">🦋</div>
+  <div class="butterfly" style="top:15%; right:20%;">🦋</div>
+  <div class="butterfly" style="bottom:20%; left:25%;">🦋</div>
+  <div class="butterfly" style="bottom:25%; right:15%;">🦋</div>
+
+  <div class="container">
+    <h1>Hamna 🦋💖</h1>
+
+    <p>
+      Hamna, you are my little butterfly — soft, beautiful, and full of colors.
+      You make my world brighter just by being in it.
+      Will you be my Valentine and let me choose you today and always? 🌸💗
+    </p>
+
+    <h3>Will you be my Valentine? 🌷</h3>
+
+    <button id="yes" onclick="yesClicked()">Yes 💖</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <script>
+    // NO button runs away
+    const noBtn = document.getElementById("no");
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    // YES clicked (same ending logic)
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="text-align:center; padding:40px;">
+          <h1 style="color:#ff2f78;">Yayyy Hamna! 🦋💖</h1>
+          <p style="font-size:18px; color:#444;">
+            My butterfly said YES 🌸  
+            You just made my heart smile forever 💕
+          </p>
+        </div>
+      `;
+    }
+
+    // Falling flowers
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerText = "🌸";
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 8000);
+    }
+
+    setInterval(createFlower, 500);
+  </script>
+
+</body>
+</html>
